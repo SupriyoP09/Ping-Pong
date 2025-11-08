@@ -15,3 +15,40 @@ body {
     align-items: center;
     justify-content: center;
 }
+
+canvas {
+  width: 90vw;
+  height: 70vh;
+  max-width: 400px;
+  max-height: 600px;
+  border: 2px solid rgb(0, 0, 0);
+  border-radius: 10px;
+}
+
+
+#result{
+    height: 200px;
+    width: 400px;
+    background-color: rgb(21, 21, 21);
+    margin:  1rem auto;
+    border-radius: 20px;
+    font-size: 30px;
+    text-align: center;
+    color: whitesmoke;
+    font-family: "Poppins", "Roboto Mono", sans-serif;
+    display:none;
+    margin-top: 250px;
+}
+
+#btn{
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: none;
+    color: rgb(0, 0, 0);
+    background-color: rgb(195, 195, 195);
+    font-size: 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: "Poppins", "Roboto Mono", sans-serif;
+}

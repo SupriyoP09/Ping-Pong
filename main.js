@@ -64,7 +64,7 @@ const ball = {
 // score
 function drawText(text,x,y,color){
     context.fillStyle = color
-    context.font = "32px josefin sans"
+    context.font = " 30px cursive"
     context.fillText(text,x,y)
 }
 
@@ -92,4 +92,103 @@ function render(){
     drawText(user.score,20,canvas.height/2  + 50)
 }
 
-render()
+// mouse control
+canvas.addEventListener("mousemove", movepaddle);
+function movepaddle(e) {
+  let rect = canvas.getBoundingClientRect();
+  user.x = e.clientX - rect.left - user.width / 2;
+}
+
+// touch control (for mobile)
+canvas.addEventListener("touchmove", (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const touchX = e.touches[0].clientX - rect.left;
+  user.x = touchX - user.width / 2;
+});
+
+
+// collision 
+function collision(b,p) {
+    b.top = b.y - b.radius;
+    b.bottom = b.y + b.radius;
+    b.left = b.x - b.radius;
+    b.right = b.x + b.radius;
+
+    p.top = p.y;
+    p.bottom = p.y + p.height;
+    p.left = p.x;
+    p.right = p.x + p.width;
+
+    return p.right > b.left && p.left < b.right && b.bottom > p.top && b.top < p.bottom;
+}
+
+// reset ball
+function resetBall(){
+    ball.x = canvas.width/2;
+    ball.y = canvas.height/2;
+
+    ball.speed = 1;
+    ball.velocityY = -ball.velocityY;
+}
+
+// Game over function
+function ShowGameOver(){
+    // Hide canvas
+    canvas.style.display = "none";
+    const can = document.getElementById("card");
+    can.style.display = "none";
+
+    // container
+    const result = document.getElementById("result");
+    result.style.display = "block";
+}
+
+// update 
+function update(){
+    ball.x += ball.velocityX*ball.speed;
+    ball.y += ball.velocityY*ball.speed;
+
+    // control the computer paddle
+    let computerLevel = 0.1;
+    com.x += (ball.x - (com.x + com.width/2)) + computerLevel;
+    if(ball.speed > 2){
+        com.x += ball.x + 100;
+    }
+
+    // reflect from wall
+    if(ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0){
+        ball.velocityX = -ball.velocityX;
+    }
+
+    // if colliosion happens
+    let player = (ball.y < canvas.height/2) ? com : user;
+    if(collision(ball,player)){
+        ball.velocityY = -ball.velocityY;
+        ball.speed += 0.1;
+    }
+
+    // points
+    if(ball.y - ball.radius < 0){
+        user.score++
+        resetBall()
+    }else if(ball.y + ball.radius > canvas.height){
+        com.score++;
+        resetBall()
+    }
+
+    //Game over
+    if(user.score > 5 || com.score > 5){
+        clearInterval(loop);
+        ShowGameOver();
+    }
+}
+
+
+//  start the game
+function start(){
+    update();
+    render()
+}
+
+// loop
+const loop = setInterval(start, 1000/50);
