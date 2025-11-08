@@ -7,8 +7,6 @@ function drawRect(x,y,w,h,color){
     context.fillRect(x,y,w,h)
 }
 
-// canvas
-drawRect(0, 0, 400, 600, "black");
 
 // computer paddle
 const com = {
@@ -20,7 +18,6 @@ const com = {
     score: 0
 }
 
-drawRect(com.x,com.y,com.width,com.height,com.color)
 
 // user paddle
 const user = {
@@ -32,10 +29,9 @@ const user = {
     score: 0
 }
 
-drawRect(user.x,user.y,user.width,user.height,user.color)
 
 //centre line
-function centreLine() {
+function centerLine() {
     context.beginPath()
     context.setLineDash([15])
     context.moveTo(0,canvas.height/2)
@@ -44,7 +40,6 @@ function centreLine() {
     context.stroke()
 }
 
-centreLine()
 
 // circle
 function drawCircle(x,y,r,color){
@@ -65,7 +60,6 @@ const ball = {
     velocityY : 5,
     color: "white"
 }
-drawCircle(ball.x,ball.y,ball.radius,ball.color)
 
 // score
 function drawText(text,x,y,color){
@@ -74,5 +68,28 @@ function drawText(text,x,y,color){
     context.fillText(text,x,y)
 }
 
-drawText(com.score,20,canvas.height/2 - 30)
-drawText(user.score,20,canvas.height/2 + 50)
+
+// render (game)
+function render(){
+
+    // Make canvas
+    drawRect(0,0,400,600,"black");
+
+    // computer paddle
+    drawRect(com.x,com.y,com.width,com.height,com.color)
+
+    // user paddle
+    drawRect(user.x,user.y,user.width,user.height,user.color)
+
+    // center line
+    centerLine()
+
+    // ball
+    drawCircle(ball.x,ball.y,ball.radius,ball.color)
+
+    // scores of computer and user
+    drawText(com.score,20,canvas.height/2 - 30)
+    drawText(user.score,20,canvas.height/2  + 50)
+}
+
+render()
