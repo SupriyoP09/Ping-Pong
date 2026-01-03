@@ -177,7 +177,7 @@ function update(){
     }
 
     //Game over
-    if(user.score > 5 || com.score > 5){
+    if(user.score > 2 || com.score > 2){
         clearInterval(loop);
         ShowGameOver();
     }
